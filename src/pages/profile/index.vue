@@ -39,7 +39,7 @@ const passwordSchema = z.object({
   path: ["new_password_confirmation"],
 })
 
-const { handleSubmit: handleProfileSubmit, errors: profileErrors, defineField: defineProfileField, isSubmitting: isProfileSubmitting, resetForm: resetProfileForm, setFieldValue: setProfileFieldValue } = useForm({
+const { handleSubmit: handleProfileSubmit, errors: profileErrors, defineField: defineProfileField, resetForm: resetProfileForm, setFieldValue: setProfileFieldValue } = useForm({
   validationSchema: toTypedSchema(profileSchema),
   initialValues: {
     name: authStore.user?.name ?? "",
@@ -48,7 +48,7 @@ const { handleSubmit: handleProfileSubmit, errors: profileErrors, defineField: d
   },
 })
 
-const { handleSubmit: handlePasswordSubmit, errors: passwordErrors, defineField: definePasswordField, isSubmitting: isPasswordSubmitting, resetForm: resetPasswordForm } = useForm({
+const { handleSubmit: handlePasswordSubmit, errors: passwordErrors, defineField: definePasswordField, resetForm: resetPasswordForm } = useForm({
   validationSchema: toTypedSchema(passwordSchema),
 })
 

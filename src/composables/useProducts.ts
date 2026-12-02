@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreateProductRequest, UpdateProductRequest } from "~/types/product"
 
 export function useProducts(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["products", params?.value]),

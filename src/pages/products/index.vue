@@ -1,8 +1,8 @@
 <script setup lang="ts">
 definePageMeta({ middleware: "auth" })
 
-import { Plus, Filter } from "lucide-vue-next"
-import { useCreateProduct, useUpdateProduct } from "~/composables/useProducts"
+import { Plus } from "lucide-vue-next"
+import { useCreateProduct } from "~/composables/useProducts"
 import Button from "~/components/ui/Button.vue"
 import PageHeader from "~/components/layout/PageHeader.vue"
 import SearchInput from "~/components/forms/SearchInput.vue"

@@ -15,7 +15,7 @@ import { formatDate, formatNumber } from "~/utils"
 interface Props {
   sortBy?: string
   sortOrder?: "asc" | "desc"
-  params?: Record<string, any>
+  params?: Record<string, unknown>
 }
 
 const props = withDefaults(defineProps<Props>(), {})
@@ -65,8 +65,8 @@ const columns = [
       :sort-order="props.sortOrder"
       @sort="emit('sort', $event)"
     >
-      <template #cell-total="{ value }: { value: number }">
-        <span class="font-medium">${{ formatNumber(value ?? 0) }}</span>
+      <template #cell-total="{ value }: { value: unknown }">
+        <span class="font-medium">${{ formatNumber((value as number) ?? 0) }}</span>
       </template>
       <template #cell-status="{ item }: { item: Order }">
         <StatusBadge :status="item.status ?? 'pending'" />
@@ -74,8 +74,8 @@ const columns = [
       <template #cell-payment_status="{ item }: { item: Order }">
         <StatusBadge :status="item.payment_status ?? 'pending'" />
       </template>
-      <template #cell-created_at="{ value }: { value: string }">
-        <span class="text-muted-foreground text-sm">{{ formatDate(value) }}</span>
+      <template #cell-created_at="{ value }: { value: unknown }">
+        <span class="text-muted-foreground text-sm">{{ formatDate(value as string) }}</span>
       </template>
       <template #cell-actions="{ item }: { item: Order }">
         <div class="flex justify-end gap-1">

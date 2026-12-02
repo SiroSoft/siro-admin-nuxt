@@ -1,6 +1,6 @@
 {
   "name": "siro-admin-nuxt",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,8 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "lint": "eslint .",
+    "pretest": "nuxt prepare",
+    "prelint": "nuxt prepare",
     "typecheck": "nuxi typecheck",
     "test": "vitest run",
     "test:watch": "vitest",

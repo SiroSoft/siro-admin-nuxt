@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { useQueryClient } from "@tanstack/vue-query"
 import { Edit, Trash2, Plus } from "lucide-vue-next"
 import DataTable from "~/components/data-table/DataTable.vue"
 import Pagination from "~/components/data-table/Pagination.vue"
@@ -11,13 +10,12 @@ import DeleteDialog from "~/components/dialogs/DeleteDialog.vue"
 import { useUsers, useDeleteUser } from "~/composables/useUsers"
 import type { Ref } from "vue"
 import type { User } from "~/types/user"
-import type { PaginationMeta } from "~/types/api"
 import { formatDate } from "~/utils"
 
 interface Props {
   sortBy?: string
   sortOrder?: "asc" | "desc"
-  params?: Record<string, any>
+  params?: Record<string, unknown>
   selectedIds?: Set<number>
 }
 
@@ -36,7 +34,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const deleteId = ref<number | null>(null)
 const paramsRef = computed(() => props.params)
-const { users, meta, isLoading, isError, error, refetch } = useUsers(paramsRef as Ref<Record<string, string | number | undefined>>)
+const { users, meta, isLoading, isError, refetch } = useUsers(paramsRef as Ref<Record<string, string | number | undefined>>)
 const deleteMutation = useDeleteUser()
 
 const allSelected = computed(() =>
@@ -107,8 +105,8 @@ const columns = computed(() => [
       <template #cell-status="{ item }: { item: User }">
         <StatusBadge :status="item.status" />
       </template>
-      <template #cell-created_at="{ value }: { value: string }">
-        <span class="text-muted-foreground">{{ formatDate(value) }}</span>
+      <template #cell-created_at="{ value }: { value: unknown }">
+        <span class="text-muted-foreground">{{ formatDate(value as string) }}</span>
       </template>
       <template #cell-actions="{ item }: { item: User }">
         <div class="flex justify-end gap-1">

@@ -2,8 +2,7 @@
 definePageMeta({ middleware: "auth" })
 
 import { Plus, Filter } from "lucide-vue-next"
-import StatusBadge from "~/components/layout/StatusBadge.vue"
-import { useCreateOrder, useUpdateOrder } from "~/composables/useOrders"
+import { useCreateOrder } from "~/composables/useOrders"
 import Button from "~/components/ui/Button.vue"
 import PageHeader from "~/components/layout/PageHeader.vue"
 import SearchInput from "~/components/forms/SearchInput.vue"

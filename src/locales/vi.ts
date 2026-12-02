@@ -339,6 +339,7 @@ export default {
     browse: 'Duyệt',
     pasteUrl: 'Hoặc dán URL hình ảnh...',
     set: 'Đặt',
+    invalidType: 'Chỉ cho phép ảnh JPG, PNG, GIF và WebP — máy chủ chặn SVG',
   },
   register: {
     title: 'Tạo tài khoản',

@@ -18,14 +18,14 @@ describe("mapProductFromApi", () => {
 
 describe("mapProductToApi", () => {
   it("removes image and sets cover_image", () => {
-    const product = { id: 1, name: "Test", image: "/img.jpg" };
+    const product = { name: "Test", image: "/img.jpg" };
     const result = mapProductToApi(product);
     expect(result.cover_image).toBe("/img.jpg");
-    expect(result.image).toBeUndefined();
+    expect("image" in result).toBe(false);
   });
 
   it("sets cover_image to null when no image", () => {
-    const product = { id: 1, name: "Test" };
+    const product = { name: "Test" };
     const result = mapProductToApi(product);
     expect(result.cover_image).toBeNull();
   });

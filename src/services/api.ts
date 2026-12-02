@@ -1,4 +1,4 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios"
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios"
 import { STORAGE_KEYS } from "~/constants"
 import enMessages from "~/locales/en"
 import viMessages from "~/locales/vi"

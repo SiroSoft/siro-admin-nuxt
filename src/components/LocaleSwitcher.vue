@@ -2,7 +2,7 @@
 import { Languages } from "lucide-vue-next"
 import Button from "~/components/ui/Button.vue"
 
-const { locale, setLocale, t } = useI18n()
+const { locale, setLocale } = useI18n()
 
 const locales = [
   { value: "en", label: "EN" },

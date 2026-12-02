@@ -2,7 +2,7 @@
 import { useToast } from "~/composables/useToast"
 import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from "lucide-vue-next"
 import { cn } from "~/utils"
-import type { ToastItem } from "~/composables/useToast"
+import type { Component } from "vue"
 
 const { toasts, dismiss } = useToast()
 const { t } = useI18n()
@@ -15,7 +15,7 @@ const toastVariants: Record<string, string> = {
   info: "border-blue-500 bg-blue-50 dark:bg-blue-950 text-blue-900 dark:text-blue-100 shadow-lg",
 }
 
-const toastIcons: Record<string, any> = {
+const toastIcons: Record<string, Component> = {
   default: Info,
   destructive: AlertCircle,
   success: CheckCircle,

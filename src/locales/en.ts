@@ -328,6 +328,7 @@ export default {
     browse: 'Browse',
     pasteUrl: 'Or paste image URL...',
     set: 'Set',
+    invalidType: 'Only JPG, PNG, GIF and WebP images are allowed — SVG is blocked by the server',
   },
   register: {
     title: 'Create an account',

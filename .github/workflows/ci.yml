@@ -8,6 +8,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: 'npm' }
       - run: npm ci
-      - run: npx vitest run
+      # npm test (not `npx vitest run`): the `pretest` hook runs `nuxt prepare`
+      # first, generating the gitignored `.nuxt/` that vitest/tsconfig needs.
+      - run: npm test
       - run: npx nuxi typecheck
       - run: npx nuxi build

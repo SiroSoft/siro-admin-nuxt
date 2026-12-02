@@ -16,12 +16,11 @@ import Switch from "~/components/ui/Switch.vue"
 import Select from "~/components/ui/Select.vue"
 import LoadingSkeleton from "~/components/states/LoadingSkeleton.vue"
 import ErrorState from "~/components/states/ErrorState.vue"
-import Separator from "~/components/ui/Separator.vue"
 import AlertDialog from "~/components/ui/AlertDialog.vue"
 import { useRuntimeConfig } from "nuxt/app"
 import { useToast } from "~/composables/useToast"
 import type { UpdateSettingsRequest } from "~/types/settings"
-import { serverService } from "~/services/server.service"
+import { serverService, type ServerInfo } from "~/services/server.service"
 
 const queryClient = useQueryClient()
 const colorMode = useColorMode()
@@ -44,7 +43,7 @@ const settingsSchema = z.object({
   email_notifications: z.boolean(),
 })
 
-const { handleSubmit, errors, defineField, setFieldValue, isSubmitting, resetForm } = useForm({
+const { handleSubmit, errors, defineField, setFieldValue, resetForm } = useForm({
   validationSchema: toTypedSchema(settingsSchema),
   initialValues: {
     app_name: "",
@@ -152,7 +151,7 @@ const showMaintenanceAlert = ref(false)
 const maintenanceTarget = ref(false)
 const previousMaintenance = ref(false)
 
-const serverInfo = ref<any>(null)
+const serverInfo = ref<ServerInfo | null>(null)
 onMounted(async () => {
   try {
     serverInfo.value = await serverService.getInfo()

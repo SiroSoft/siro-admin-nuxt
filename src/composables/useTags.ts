@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreateTagRequest, UpdateTagRequest } from "~/types/tag"
 
 export function useTags(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["tags", params?.value]),

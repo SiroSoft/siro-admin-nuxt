@@ -59,7 +59,7 @@ export const useAuthStore = defineStore("auth", () => {
       }
     } catch {
       if (typeof window !== "undefined") {
-        try { localStorage.removeItem(STORAGE_KEYS.USER) } catch {}
+        try { localStorage.removeItem(STORAGE_KEYS.USER) } catch { /* storage unavailable — nothing to clean up */ }
       }
     }
     isLoading.value = false

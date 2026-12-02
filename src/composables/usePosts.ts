@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreatePostRequest, UpdatePostRequest } from "~/types/post"
 
 export function usePosts(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["posts", params?.value]),

@@ -15,7 +15,7 @@ import { formatDate } from "~/utils"
 interface Props {
   sortBy?: string
   sortOrder?: "asc" | "desc"
-  params?: Record<string, any>
+  params?: Record<string, unknown>
 }
 
 const props = withDefaults(defineProps<Props>(), {})
@@ -66,8 +66,8 @@ const columns = [
       <template #cell-is_active="{ item }: { item: Category }">
         <StatusBadge :status="item.is_active ? 'active' : 'inactive'" />
       </template>
-      <template #cell-created_at="{ value }: { value: string }">
-        <span class="text-muted-foreground text-sm">{{ formatDate(value) }}</span>
+      <template #cell-created_at="{ value }: { value: unknown }">
+        <span class="text-muted-foreground text-sm">{{ formatDate(value as string) }}</span>
       </template>
       <template #cell-actions="{ item }: { item: Category }">
         <div class="flex justify-end gap-1">

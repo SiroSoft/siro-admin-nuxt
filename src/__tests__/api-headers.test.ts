@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import api, { setFeToken, tApi } from "~/services/api";
 
-type RequestHandler = { fulfilled?: (config: any) => any };
+type RequestHandler = { fulfilled?: (config: Record<string, unknown>) => unknown };
 
 function runRequestInterceptor(config: Record<string, unknown>) {
   const manager = api.interceptors.request as unknown as { handlers: RequestHandler[] };

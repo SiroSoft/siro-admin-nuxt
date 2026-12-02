@@ -3,17 +3,9 @@ import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator as DMSeparator,
 } from "radix-vue"
 import { cn } from "~/utils"
 
-interface Item {
-  label: string
-  icon?: string
-  onClick?: () => void
-}
 </script>
 
 <template>

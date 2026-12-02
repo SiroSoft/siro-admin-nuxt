@@ -12,7 +12,7 @@ import StatusBadge from "~/components/layout/StatusBadge.vue"
 import Button from "~/components/ui/Button.vue"
 import { useDashboard } from "~/composables/useDashboard"
 import { useAuth } from "~/composables/useAuth"
-import { formatCurrency, formatDate, formatNumber, formatRelativeTime, cn } from "~/utils"
+import { formatCurrency, formatNumber, formatRelativeTime } from "~/utils"
 import Avatar from "~/components/ui/Avatar.vue"
 
 const statColors = [
@@ -41,7 +41,7 @@ const chartOptions = {
   },
 }
 
-const { data, isLoading, isRefetching, isError, error, refetch } = useDashboard()
+const { data, isLoading, isRefetching, isError, refetch } = useDashboard()
 const lastChecked = ref<string | null>(null)
 const { t } = useI18n()
 const { user } = useAuth()

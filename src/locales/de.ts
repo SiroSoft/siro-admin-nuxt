@@ -328,6 +328,7 @@ export default {
     browse: 'Durchsuchen',
     pasteUrl: 'Oder Bild-URL einfügen...',
     set: 'Festlegen',
+    invalidType: 'Nur JPG-, PNG-, GIF- und WebP-Bilder sind erlaubt — SVG wird vom Server blockiert',
   },
   register: {
     title: 'Konto erstellen',

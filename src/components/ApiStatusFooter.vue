@@ -2,8 +2,8 @@
 import { useI18n } from "~/composables/useI18n"
 import { cn } from "~/utils"
 
-const APP_VERSION = "1.0.1"
-const CORE_VERSION = "1.0.6"
+const APP_VERSION = "1.0.2"
+const CORE_VERSION = "1.6.2"
 
 const { t } = useI18n()
 const config = useRuntimeConfig()
@@ -13,7 +13,10 @@ onMounted(async () => {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 4000)
   try {
-    const res = await fetch(`${config.public.apiUrl}/health/ready`, { signal: ctrl.signal })
+    // /health/live is the only public probe: /health and /health/ready require
+    // a JWT on the skeleton backend, so an unauthenticated fetch there always
+    // answers 401 and the footer would wrongly report the API as offline.
+    const res = await fetch(`${config.public.apiUrl}/health/live`, { signal: ctrl.signal })
     online.value = res.ok
   } catch {
     online.value = false

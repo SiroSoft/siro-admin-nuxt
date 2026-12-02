@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreateUserRequest, UpdateUserRequest } from "~/types/user"
 
 export function useUsers(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["users", params?.value]),

@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreateCategoryRequest, UpdateCategoryRequest } from "~/types/category"
 
 export function useCategories(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["categories", params?.value]),

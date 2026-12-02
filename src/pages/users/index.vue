@@ -5,7 +5,7 @@ definePageMeta({
 
 import { Plus, Download, Trash2 } from "lucide-vue-next"
 import type { User, CreateUserRequest, UpdateUserRequest } from "~/types/user"
-import { useCreateUser, useUpdateUser, useDeleteUser } from "~/composables/useUsers"
+import { useCreateUser, useDeleteUser } from "~/composables/useUsers"
 import { usersService } from "~/services/users.service"
 import Button from "~/components/ui/Button.vue"
 import PageHeader from "~/components/layout/PageHeader.vue"

@@ -2,7 +2,7 @@
 definePageMeta({ middleware: "auth" })
 
 import { Plus } from "lucide-vue-next"
-import { useCreateTag, useUpdateTag } from "~/composables/useTags"
+import { useCreateTag } from "~/composables/useTags"
 import Button from "~/components/ui/Button.vue"
 import PageHeader from "~/components/layout/PageHeader.vue"
 import SearchInput from "~/components/forms/SearchInput.vue"

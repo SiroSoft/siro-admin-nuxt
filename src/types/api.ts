@@ -72,55 +72,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Check API health */
-        get: operations["healthCheck"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/health/live": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["healthCheck"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/health/ready": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["healthCheck"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/dashboard/stats": {
         parameters: {
             query?: never;
@@ -524,7 +475,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["authVerifyEmail"];
+        /** Resend verification email */
+        post: operations["authResendVerification"];
         delete?: never;
         options?: never;
         head?: never;
@@ -540,7 +492,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["uploadFile"];
+        /** Upload avatar */
+        post: operations["uploadAvatar"];
         delete?: never;
         options?: never;
         head?: never;
@@ -554,7 +507,59 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** Server info */
+        get: operations["getServerInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Combined health check (requires auth) */
         get: operations["healthCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness probe (public, no DB dependency) */
+        get: operations["healthLive"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/health/ready": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Readiness probe — checks DB (requires auth) */
+        get: operations["healthReady"];
         put?: never;
         post?: never;
         delete?: never;
@@ -646,7 +651,7 @@ export interface components {
             /** Format: email */
             email: string;
             password: string;
-            /** Cloudflare Turnstile token (cf-turnstile-response) */
+            /** @description Cloudflare Turnstile token (cf-turnstile-response) */
             "cf-turnstile-response"?: string;
         };
         RefreshTokenRequest: {
@@ -1012,20 +1017,6 @@ export interface components {
             response_time?: number;
             version?: string;
         };
-        HealthResponse: {
-            /** @enum {string} */
-            status?: "healthy" | "degraded" | "down";
-            /** Format: date-time */
-            timestamp?: string;
-            services?: {
-                /** @enum {string} */
-                database?: "healthy" | "degraded" | "down";
-                /** @enum {string} */
-                cache?: "healthy" | "degraded" | "down";
-                /** @enum {string} */
-                storage?: "healthy" | "degraded" | "down";
-            };
-        };
         RegisterRequest: {
             /** @example John Doe */
             name: string;
@@ -1039,6 +1030,8 @@ export interface components {
              * @example secret123
              */
             password: string;
+            /** @description Cloudflare Turnstile token (cf-turnstile-response) */
+            "cf-turnstile-response"?: string;
         };
         ForgotPasswordRequest: {
             /**
@@ -1046,6 +1039,8 @@ export interface components {
              * @example user@example.com
              */
             email: string;
+            /** @description Cloudflare Turnstile token (cf-turnstile-response) */
+            "cf-turnstile-response"?: string;
         };
         ResetPasswordRequest: {
             /** @example reset-token */
@@ -1080,6 +1075,41 @@ export interface components {
                 /** @example 3600 */
                 expires_in?: number;
             };
+        };
+        ServerInfoResponse: {
+            /** @example PHP 8.4.1 (cli-server) */
+            server?: string;
+            /** @example 8.4.1 */
+            php?: string;
+            /** @example sqlite */
+            db?: string;
+            /** Format: date-time */
+            time?: string;
+        };
+        HealthResponse: {
+            /** @enum {string} */
+            status?: "healthy";
+            /** @enum {string} */
+            database?: "connected" | "unreachable";
+            /** Format: date-time */
+            time?: string;
+            /** @description Only present when APP_DEBUG is true */
+            app_env?: string;
+        };
+        HealthLiveResponse: {
+            /** @enum {string} */
+            status?: "alive";
+            /** Format: date-time */
+            time?: string;
+        };
+        HealthReadyResponse: {
+            /** @enum {string} */
+            status?: "ready" | "degraded";
+            version?: string;
+            /** @enum {string} */
+            database?: "connected" | "unreachable";
+            /** Format: date-time */
+            time?: string;
         };
     };
     responses: never;
@@ -1208,26 +1238,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SuccessResponse_null"];
-                };
-            };
-        };
-    };
-    healthCheck: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description API health status */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
                 };
             };
         };
@@ -2483,6 +2493,166 @@ export interface operations {
             };
         };
     };
+    authResendVerification: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Verification email sent */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized — missing or invalid JWT token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description User not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    uploadAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    avatar: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Avatar uploaded */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadResponse"];
+                };
+            };
+            /** @description Validation error — file missing, too large, or type not allowed (jpg, jpeg, png, gif, webp) */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getServerInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Server info */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerInfoResponse"];
+                };
+            };
+        };
+    };
+    healthCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description API health status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+            /** @description Unauthorized — missing or invalid JWT token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    healthLive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Service is alive */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthLiveResponse"];
+                };
+            };
+        };
+    };
+    healthReady: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Readiness status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthReadyResponse"];
+                };
+            };
+            /** @description Unauthorized — missing or invalid JWT token */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
 }
 
 
@@ -2494,11 +2664,6 @@ export interface PaginationParams {
   sort?: string
   order?: 'asc' | 'desc'
   status?: string
-  category_id?: number
-  min_price?: number
-  max_price?: number
-  // legacy alias — skeleton v0.x used is_active, v1.0 prefers status/category_id
-  is_active?: boolean | number | string
 }
 
 export interface PaginationMeta {
@@ -2509,16 +2674,8 @@ export interface PaginationMeta {
 }
 
 export interface ApiResponse<T = unknown> {
-  success?: boolean
   data: T
   message?: string
-  // skeleton error envelope: { success:false, message, meta:{ errors, timestamp } }
-  // keep legacy top-level errors for backward compat with older openapi
   errors?: Record<string, string[]>
-  meta?: {
-    errors?: Record<string, string[]>
-    timestamp?: string
-    [key: string]: unknown
-  }
 }
 // === END HAND TYPES ===

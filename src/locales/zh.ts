@@ -328,6 +328,7 @@ export default {
     browse: '浏览',
     pasteUrl: '或粘贴图片链接...',
     set: '设置',
+    invalidType: '仅支持 JPG、PNG、GIF 和 WebP 图片——服务器已屏蔽 SVG',
   },
   register: {
     title: '创建账户',

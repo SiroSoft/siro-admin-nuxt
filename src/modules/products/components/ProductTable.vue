@@ -15,7 +15,7 @@ import { formatDate, formatNumber } from "~/utils"
 interface Props {
   sortBy?: string
   sortOrder?: "asc" | "desc"
-  params?: Record<string, any>
+  params?: Record<string, unknown>
 }
 
 const props = withDefaults(defineProps<Props>(), {})
@@ -65,17 +65,17 @@ const columns = [
       :sort-order="props.sortOrder"
       @sort="emit('sort', $event)"
     >
-      <template #cell-price="{ value }: { value: number }">
-        <span class="font-medium">${{ formatNumber(value ?? 0) }}</span>
+      <template #cell-price="{ value }: { value: unknown }">
+        <span class="font-medium">${{ formatNumber((value as number) ?? 0) }}</span>
       </template>
-      <template #cell-stock="{ value }: { value: number }">
-        <span :class="value !== undefined && value < 10 ? 'text-destructive font-medium' : ''">{{ value ?? 0 }}</span>
+      <template #cell-stock="{ value }: { value: unknown }">
+        <span :class="(value as number | undefined) !== undefined && (value as number) < 10 ? 'text-destructive font-medium' : ''">{{ (value as number) ?? 0 }}</span>
       </template>
       <template #cell-is_active="{ item }: { item: Product }">
         <StatusBadge :status="item.is_active ? 'active' : 'inactive'" />
       </template>
-      <template #cell-created_at="{ value }: { value: string }">
-        <span class="text-muted-foreground text-sm">{{ formatDate(value) }}</span>
+      <template #cell-created_at="{ value }: { value: unknown }">
+        <span class="text-muted-foreground text-sm">{{ formatDate(value as string) }}</span>
       </template>
       <template #cell-actions="{ item }: { item: Product }">
         <div class="flex justify-end gap-1">

@@ -53,8 +53,9 @@ const onSubmit = handleSubmit(async (values) => {
     await authService.register({ ...values, ...(turnstileToken.value ? { "cf-turnstile-response": turnstileToken.value } : {}) })
     useToast().success(t('register.success'), '')
     router.push("/login")
-  } catch (e: any) {
-    serverError.value = e?.response?.data?.message || t('errors.unknown')
+  } catch (e: unknown) {
+    const data = (e as { response?: { data?: { message?: string } } })?.response?.data
+    serverError.value = data?.message || t('errors.unknown')
   }
 })
 </script>

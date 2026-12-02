@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends Record<string, unknown>">
 import Table from "~/components/ui/Table.vue"
 import TableHeader from "~/components/ui/TableHeader.vue"
 import TableBody from "~/components/ui/TableBody.vue"
@@ -8,14 +8,14 @@ import TableCell from "~/components/ui/TableCell.vue"
 
 const { t } = useI18n()
 
-interface Column<T = any> {
+interface Column<T> {
   key: string
   label: string
   sortable?: boolean
-  render?: (item: T) => any
+  render?: (item: T) => unknown
 }
 
-interface Props<T = any> {
+interface Props<T> {
   columns: Column<T>[]
   data: T[]
   isLoading?: boolean
@@ -23,7 +23,7 @@ interface Props<T = any> {
   sortOrder?: "asc" | "desc"
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props<T>>(), {
   isLoading: false,
 })
 
@@ -68,6 +68,7 @@ function getSortIcon(key: string) {
               </svg>
             </button>
             <span v-else>{{ col.label }}</span>
+            <slot v-if="col.key === 'select'" name="header-select" />
           </TableHead>
         </TableRow>
       </TableHeader>

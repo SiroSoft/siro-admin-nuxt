@@ -328,6 +328,7 @@ export default {
     browse: '参照',
     pasteUrl: 'または画像URLを貼り付け...',
     set: '設定',
+    invalidType: 'JPG、PNG、GIF、WebP 画像のみ利用できます — SVG はサーバー側でブロックされています',
   },
   register: {
     title: 'アカウントを作成',

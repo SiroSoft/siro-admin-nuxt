@@ -3,7 +3,7 @@ import { ref } from "vue"
 import { Upload, X, Link, Loader2 } from "lucide-vue-next"
 import Button from "~/components/ui/Button.vue"
 import Input from "~/components/ui/Input.vue"
-import { uploadService } from "~/services/upload.service"
+import { uploadService, ALLOWED_IMAGE_EXTENSIONS, assertAllowedImage } from "~/services/upload.service"
 import { useIsDemo } from "~/composables/useIsDemo"
 import { useToast } from "~/composables/useToast"
 
@@ -30,6 +30,16 @@ const uploading = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 async function handleFile(file: File) {
+  // Client-side guard (mirrors the server allowlist): SVG was removed from
+  // the backend allowlist in core 1.6.2, so fail fast with a clear message
+  // instead of letting the upload die with a bare 422.
+  try {
+    assertAllowedImage(file)
+  } catch (err) {
+    toast.error(t("errors.uploadFailed"), `${t("imageUpload.invalidType")} (${ALLOWED_IMAGE_EXTENSIONS.join(", ")})`)
+    console.error("Upload rejected", err)
+    return
+  }
   uploading.value = true
   try {
     const url = await uploadService.upload(file)
@@ -38,7 +48,7 @@ async function handleFile(file: File) {
     console.error("Upload failed", err)
     const data = (err as { response?: { data?: { message?: string; meta?: { errors?: Record<string, string[]> } } } })?.response?.data
     const serverMessage = data?.meta?.errors ? Object.values(data.meta.errors).flat()[0] : undefined
-    toast.error(t("errors.uploadFailed"), serverMessage || data?.message || t("api.serverError"))
+    toast.error(t("errors.uploadFailed"), serverMessage || data?.message || (err as Error)?.message || t("api.serverError"))
   } finally {
     uploading.value = false
   }
@@ -47,7 +57,7 @@ async function handleFile(file: File) {
 function handleDrop(e: DragEvent) {
   e.preventDefault()
   const file = e.dataTransfer?.files[0]
-  if (file && file.type.startsWith("image/")) handleFile(file)
+  if (file) handleFile(file)
 }
 
 const URL_PROTOCOL_RE = /^(https?:\/\/|data:)/i
@@ -104,7 +114,7 @@ function handleRemove() {
         <input
           ref="fileInputRef"
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/gif,image/webp"
           class="hidden"
           :disabled="locked || uploading"
           @change="($event.target as HTMLInputElement).files?.[0] && handleFile(($event.target as HTMLInputElement).files![0])"

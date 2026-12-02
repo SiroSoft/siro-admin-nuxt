@@ -5,7 +5,6 @@ import type { PaginationParams } from "~/types/api"
 import type { CreateOrderRequest, UpdateOrderRequest } from "~/types/order"
 
 export function useOrders(params?: Ref<PaginationParams | undefined>) {
-  const queryClient = useQueryClient()
 
   const query = useQuery({
     queryKey: computed(() => ["orders", params?.value]),

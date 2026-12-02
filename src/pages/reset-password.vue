@@ -47,8 +47,9 @@ const onSubmit = handleSubmit(async (values) => {
     await authService.resetPassword({ token, ...values })
     useToast().success(t('resetPassword.success'), '')
     router.push("/login")
-  } catch (e: any) {
-    serverError.value = e?.response?.data?.message || t('resetPassword.invalidToken')
+  } catch (e: unknown) {
+    const data = (e as { response?: { data?: { message?: string } } })?.response?.data
+    serverError.value = data?.message || t('resetPassword.invalidToken')
   }
 })
 </script>

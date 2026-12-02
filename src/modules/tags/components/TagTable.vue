@@ -14,7 +14,7 @@ import { formatDate } from "~/utils"
 interface Props {
   sortBy?: string
   sortOrder?: "asc" | "desc"
-  params?: Record<string, any>
+  params?: Record<string, unknown>
 }
 
 const props = withDefaults(defineProps<Props>(), {})
@@ -62,14 +62,14 @@ const columns = computed(() => [
       :sort-order="props.sortOrder"
       @sort="emit('sort', $event)"
     >
-      <template #cell-color="{ value }: { value: string }">
+      <template #cell-color="{ value }: { value: unknown }">
         <div class="flex items-center gap-2">
-          <div v-if="value" class="h-4 w-4 rounded-full border" :style="{ backgroundColor: value }" />
+          <div v-if="value" class="h-4 w-4 rounded-full border" :style="{ backgroundColor: value as string }" />
           <span v-else class="text-muted-foreground">—</span>
         </div>
       </template>
-      <template #cell-created_at="{ value }: { value: string }">
-        <span class="text-muted-foreground text-sm">{{ formatDate(value) }}</span>
+      <template #cell-created_at="{ value }: { value: unknown }">
+        <span class="text-muted-foreground text-sm">{{ formatDate(value as string) }}</span>
       </template>
       <template #cell-actions="{ item }: { item: Tag }">
         <div class="flex justify-end gap-1">

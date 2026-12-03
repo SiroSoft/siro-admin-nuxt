@@ -83,16 +83,16 @@ function handleRemove() {
 <template>
   <div class="space-y-2">
     <div
-      @drop="handleDrop"
-      @dragover.prevent
       :class="[
         'relative flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-4 transition-colors',
         props.value ? 'border-transparent' : 'border-muted-foreground/25 hover:border-muted-foreground/50',
         locked && 'opacity-50 cursor-not-allowed',
       ]"
+      @drop="handleDrop"
+      @dragover.prevent
     >
       <div v-if="props.value" class="relative w-full">
-        <img :src="props.value" :alt="t('a11y.preview')" class="mx-auto max-h-48 rounded-md object-contain" />
+        <img :src="props.value" :alt="t('a11y.preview')" class="mx-auto max-h-48 rounded-md object-contain" >
         <Button
           v-if="!locked"
           type="button"
@@ -118,7 +118,7 @@ function handleRemove() {
           class="hidden"
           :disabled="locked || uploading"
           @change="($event.target as HTMLInputElement).files?.[0] && handleFile(($event.target as HTMLInputElement).files![0])"
-        />
+        >
         <Button type="button" variant="outline" size="sm" class="mt-2" :disabled="locked || uploading" @click="fileInputRef?.click()">
           {{ t('imageUpload.browse') }}
         </Button>

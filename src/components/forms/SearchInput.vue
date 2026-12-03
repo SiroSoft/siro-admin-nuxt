@@ -43,13 +43,13 @@ watch(
       :placeholder="props.placeholder"
       :maxlength="props.maxlength"
       class="flex h-9 w-full rounded-md border border-input bg-transparent pl-9 pr-8 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-    />
+    >
     <button
       v-if="localValue"
       type="button"
       :aria-label="t('a11y.clearSearch')"
-      @click="localValue = ''"
       class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+      @click="localValue = ''"
     >
       <X class="h-4 w-4" />
     </button>

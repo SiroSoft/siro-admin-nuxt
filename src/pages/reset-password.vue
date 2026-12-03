@@ -71,16 +71,16 @@ const onSubmit = handleSubmit(async (values) => {
       </div>
     </div>
 
-    <form v-else @submit="onSubmit" class="space-y-4">
-      <input type="hidden" :value="token" />
+    <form v-else class="space-y-4" @submit="onSubmit">
+      <input type="hidden" :value="token" >
       <div class="space-y-2">
         <Label for="password">{{ t('auth.password') }} <span class="text-destructive">*</span></Label>
-        <Input id="password" type="password" v-model="password" v-bind="passwordAttrs" autocomplete="new-password" />
+        <Input id="password" v-model="password" type="password" v-bind="passwordAttrs" autocomplete="new-password" />
         <p v-if="errors.password" class="text-sm text-destructive">{{ errors.password }}</p>
       </div>
       <div class="space-y-2">
         <Label for="password_confirmation">{{ t('validation.passwordMismatch') }} <span class="text-destructive">*</span></Label>
-        <Input id="password_confirmation" type="password" v-model="password_confirmation" autocomplete="new-password" />
+        <Input id="password_confirmation" v-model="password_confirmation" type="password" autocomplete="new-password" />
         <p v-if="errors.password_confirmation" class="text-sm text-destructive">{{ errors.password_confirmation }}</p>
       </div>
       <p v-if="serverError" class="text-sm text-destructive">{{ serverError }}</p>

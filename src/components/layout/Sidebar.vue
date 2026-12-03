@@ -36,9 +36,9 @@ function handleLogout() {
         </span>
       </NuxtLink>
       <button
-        @click="uiStore.toggleSidebar()"
         :class="cn('ml-auto text-sidebar-foreground hover:bg-sidebar-accent rounded-lg p-2', uiStore.sidebarCollapsed && 'ml-0')"
         :aria-label="uiStore.sidebarCollapsed ? t('a11y.expandSidebar') : t('a11y.collapseSidebar')"
+        @click="uiStore.toggleSidebar()"
       >
         <ChevronLeft :class="cn('h-4 w-4 transition-transform', uiStore.sidebarCollapsed && 'rotate-180')" />
       </button>
@@ -65,11 +65,11 @@ function handleLogout() {
 
     <div class="border-t border-sidebar-border p-2">
       <button
-        @click="handleLogout"
         :class="cn(
           'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-muted hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-150 active:scale-[0.98]',
           uiStore.sidebarCollapsed && 'justify-center px-2',
         )"
+        @click="handleLogout"
       >
         <LogOut class="h-4 w-4 shrink-0" />
         <span v-if="!uiStore.sidebarCollapsed">{{ t('common.logout') }}</span>

@@ -39,7 +39,7 @@ const toastIcons: Record<string, Component> = {
         <p class="text-sm font-semibold">{{ toast.title }}</p>
         <p v-if="toast.description" class="text-sm opacity-90">{{ toast.description }}</p>
       </div>
-      <button type="button" :aria-label="t('a11y.dismiss')" @click="dismiss(toast.id)" class="shrink-0 opacity-60 hover:opacity-100">
+      <button type="button" :aria-label="t('a11y.dismiss')" class="shrink-0 opacity-60 hover:opacity-100" @click="dismiss(toast.id)">
         <X class="h-4 w-4" />
       </button>
     </div>

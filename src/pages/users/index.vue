@@ -122,10 +122,10 @@ function handleConfirmDeleteSelected() {
     </div>
 
     <UserTable
+      v-model:selected-ids="selectedIds"
       :sort-by="sortBy"
       :sort-order="sortOrder"
       :params="params"
-      v-model:selected-ids="selectedIds"
       @edit="editUser = $event"
       @create="showCreate = true"
       @sort="handleSort"
@@ -140,11 +140,11 @@ function handleConfirmDeleteSelected() {
 
     <DeleteDialog
       :open="confirmDeleteSelected"
-      @update:open="confirmDeleteSelected = $event"
-      @confirm="handleConfirmDeleteSelected"
       :is-pending="deleteMutation.isPending.value"
       :title="t('users.delete')"
       :description="`${t('users.confirmDelete')} ${t('common.actions')} ${selectedIds.size} ${t('users.title').toLowerCase()}.`"
+      @update:open="confirmDeleteSelected = $event"
+      @confirm="handleConfirmDeleteSelected"
     />
   </div>
 </template>

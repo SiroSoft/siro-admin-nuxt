@@ -23,7 +23,7 @@ function toggleTheme() {
 
 <template>
   <header class="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 lg:px-6">
-    <Button variant="ghost" size="icon" class="lg:hidden" @click="uiStore.setMobileSidebar(true)" :aria-label="t('a11y.openMenu')">
+    <Button variant="ghost" size="icon" class="lg:hidden" :aria-label="t('a11y.openMenu')" @click="uiStore.setMobileSidebar(true)">
       <Menu class="h-5 w-5" />
     </Button>
 
@@ -36,7 +36,7 @@ function toggleTheme() {
 
     <div class="flex-1" />
 
-    <Button variant="ghost" size="icon" @click="toggleTheme" :aria-label="t('a11y.switchTheme', { theme: colorMode.value === 'dark' ? t('common.light') : t('common.dark') })">
+    <Button variant="ghost" size="icon" :aria-label="t('a11y.switchTheme', { theme: colorMode.value === 'dark' ? t('common.light') : t('common.dark') })" @click="toggleTheme">
       <Sun :class="cn('h-5 w-5', colorMode.value === 'dark' && 'hidden')" />
       <Moon :class="cn('h-5 w-5', colorMode.value !== 'dark' && 'hidden')" />
     </Button>

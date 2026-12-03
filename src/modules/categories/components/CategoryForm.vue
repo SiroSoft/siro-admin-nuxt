@@ -74,7 +74,7 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4">
+  <form class="space-y-4" @submit="onSubmit">
     <div class="space-y-2">
       <Label for="name">Name *</Label>
       <Input id="name" v-model="name" v-bind="nameAttrs" :placeholder="t('placeholders.categoryName')" :disabled="isSubmitting" />
@@ -88,7 +88,7 @@ const onSubmit = handleSubmit((values) => {
 
     <div class="space-y-2">
       <Label>Image</Label>
-      <ImageUpload :value="icon ?? ''" @change="(v: string) => setFieldValue('icon', v)" :disabled="isSubmitting" />
+      <ImageUpload :value="icon ?? ''" :disabled="isSubmitting" @change="(v: string) => setFieldValue('icon', v)" />
     </div>
 
     <div class="grid grid-cols-2 gap-4">
@@ -99,16 +99,16 @@ const onSubmit = handleSubmit((values) => {
             id="color"
             type="color"
             :value="color || '#6366f1'"
-            @input="setFieldValue('color', ($event.target as HTMLInputElement).value)"
             class="h-9 w-12 rounded-md border border-input bg-transparent px-1 disabled:opacity-50"
             :disabled="isSubmitting"
-          />
+            @input="setFieldValue('color', ($event.target as HTMLInputElement).value)"
+          >
           <Input v-model="color" placeholder="#6366f1" class="flex-1" :disabled="isSubmitting" />
         </div>
       </div>
       <div class="space-y-2">
         <Label for="sort_order">Sort Order</Label>
-        <Input id="sort_order" type="number" :model-value="String(sort_order ?? 0)" @update:model-value="(v: string) => setFieldValue('sort_order', Number(v))" :disabled="isSubmitting" />
+        <Input id="sort_order" type="number" :model-value="String(sort_order ?? 0)" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('sort_order', Number(v))" />
       </div>
     </div>
 
@@ -116,15 +116,15 @@ const onSubmit = handleSubmit((values) => {
       <Label>Parent Category</Label>
       <Select
         :model-value="parent_id ? String(parent_id) : ''"
-        @update:model-value="(v: string) => setFieldValue('parent_id', v ? Number(v) : undefined)"
         :options="parentOptions"
         :placeholder="t('placeholders.noneTopLevel')"
         :disabled="isSubmitting"
+        @update:model-value="(v: string) => setFieldValue('parent_id', v ? Number(v) : undefined)"
       />
     </div>
 
     <div class="flex items-center gap-2">
-      <Switch :model-value="is_active" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" :disabled="isSubmitting" />
+      <Switch :model-value="is_active" :disabled="isSubmitting" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" />
       <Label>Active</Label>
     </div>
 

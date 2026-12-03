@@ -96,15 +96,15 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+  <form class="space-y-4 max-h-[70vh] overflow-y-auto pr-2" @submit="onSubmit">
     <template v-if="isEdit">
       <div class="space-y-2">
         <Label>{{ t('common.status') }}</Label>
         <Select
           :model-value="status"
-          @update:model-value="(v: string) => setFieldValue('status', v)"
           :options="statusOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('status', v)"
         />
         <p v-if="errors.status" class="text-sm text-destructive">{{ errors.status }}</p>
       </div>
@@ -137,9 +137,9 @@ const onSubmit = handleSubmit((values) => {
             <SearchableSelect
               :options="productOptions"
               :value="values.items?.[idx]?.product_id ? String(values.items[idx].product_id) : ''"
-              @change="(v: string) => setFieldValue(`items[${idx}].product_id` as any, Number(v))"
               :placeholder="t('common.search') + '...'"
               :disabled="isSubmitting"
+              @change="(v: string) => setFieldValue(`items[${idx}].product_id` as any, Number(v))"
             />
           </div>
           <div class="w-24 space-y-1">
@@ -147,9 +147,9 @@ const onSubmit = handleSubmit((values) => {
             <Input
               type="number"
               :model-value="values.items?.[idx]?.quantity != null ? String(values.items[idx].quantity) : '1'"
-              @update:model-value="(v: string) => setFieldValue(`items[${idx}].quantity` as any, Number(v))"
               placeholder="1"
               :disabled="isSubmitting"
+              @update:model-value="(v: string) => setFieldValue(`items[${idx}].quantity` as any, Number(v))"
             />
           </div>
           <Button type="button" variant="ghost" size="icon" :disabled="isSubmitting" @click="removeItem(idx)">
@@ -167,9 +167,9 @@ const onSubmit = handleSubmit((values) => {
         <Label>{{ t('common.status') }}</Label>
         <Select
           :model-value="status"
-          @update:model-value="(v: string) => setFieldValue('status', v)"
           :options="statusOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('status', v)"
         />
       </div>
 
@@ -178,9 +178,9 @@ const onSubmit = handleSubmit((values) => {
         <SearchableSelect
           :options="userOptions"
           :value="customer_id ? String(customer_id) : ''"
-          @change="(v: string) => setFieldValue('customer_id', v ? Number(v) : undefined)"
           :placeholder="t('common.search') + '...'"
           :disabled="isSubmitting"
+          @change="(v: string) => setFieldValue('customer_id', v ? Number(v) : undefined)"
         />
       </div>
 

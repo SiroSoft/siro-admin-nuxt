@@ -45,9 +45,9 @@ const emit = defineEmits<{
             {{ props.cancelText }}
           </AlertDialogCancel>
           <AlertDialogAction
-            @click="emit('confirm')"
             class="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow hover:bg-primary/90"
             :class="props.confirmVariant"
+            @click="emit('confirm')"
           >
             {{ props.confirmText }}
           </AlertDialogAction>

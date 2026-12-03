@@ -93,7 +93,7 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+  <form class="space-y-4 max-h-[60vh] overflow-y-auto pr-2" @submit="onSubmit">
     <div class="space-y-2">
       <Label for="title">Title *</Label>
       <Input id="title" v-model="title" v-bind="titleAttrs" :placeholder="t('placeholders.postTitle')" :disabled="isSubmitting" />
@@ -109,16 +109,16 @@ const onSubmit = handleSubmit((values) => {
       <Label for="content">Content *</Label>
       <RichTextEditor
         :model-value="content ?? ''"
-        @update:model-value="(v: string) => setFieldValue('content', v)"
         :placeholder="t('placeholders.postContent')"
         :disabled="isSubmitting"
         :error="errors.content"
+        @update:model-value="(v: string) => setFieldValue('content', v)"
       />
     </div>
 
     <div class="space-y-2">
       <Label>Cover Image</Label>
-      <ImageUpload :value="cover_image ?? ''" @change="(v: string) => setFieldValue('cover_image', v)" :disabled="isSubmitting" />
+      <ImageUpload :value="cover_image ?? ''" :disabled="isSubmitting" @change="(v: string) => setFieldValue('cover_image', v)" />
     </div>
 
     <div class="grid grid-cols-2 gap-4">
@@ -126,19 +126,19 @@ const onSubmit = handleSubmit((values) => {
         <Label>Status</Label>
         <Select
           :model-value="status"
-          @update:model-value="(v: string) => setFieldValue('status', v as 'draft' | 'published' | 'archived')"
           :options="statusOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('status', v as 'draft' | 'published' | 'archived')"
         />
       </div>
       <div class="space-y-2">
         <Label>Category</Label>
         <Select
           :model-value="category_id ? String(category_id) : ''"
-          @update:model-value="(v: string) => setFieldValue('category_id', v ? Number(v) : undefined)"
           :options="categoryOptions"
           :placeholder="t('placeholders.selectCategory')"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('category_id', v ? Number(v) : undefined)"
         />
       </div>
     </div>
@@ -162,7 +162,7 @@ const onSubmit = handleSubmit((values) => {
     </div>
 
     <div class="flex items-center gap-2">
-      <Switch :model-value="featured" @update:model-value="(v: boolean) => setFieldValue('featured', v)" :disabled="isSubmitting" />
+      <Switch :model-value="featured" :disabled="isSubmitting" @update:model-value="(v: boolean) => setFieldValue('featured', v)" />
       <Label>Featured</Label>
     </div>
 

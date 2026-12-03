@@ -105,7 +105,7 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
+  <form class="space-y-4 max-h-[60vh] overflow-y-auto pr-2" @submit="onSubmit">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="space-y-2">
         <Label for="name">Name *</Label>
@@ -123,9 +123,9 @@ const onSubmit = handleSubmit((values) => {
       <Label for="description">Description</Label>
       <RichTextEditor
         :model-value="description ?? ''"
-        @update:model-value="(v: string) => setFieldValue('description', v)"
         :placeholder="t('placeholders.productDescription')"
         :disabled="isSubmitting"
+        @update:model-value="(v: string) => setFieldValue('description', v)"
       />
     </div>
 
@@ -139,7 +139,7 @@ const onSubmit = handleSubmit((values) => {
         <Label for="price">Price *</Label>
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground z-10">$</span>
-          <Input id="price" type="number" step="0.01" :model-value="String(price ?? 0)" @update:model-value="(v: string) => setFieldValue('price', Number(v))" class="pl-7" :disabled="isSubmitting" />
+          <Input id="price" type="number" step="0.01" :model-value="String(price ?? 0)" class="pl-7" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('price', Number(v))" />
         </div>
         <p v-if="errors.price" class="text-sm text-destructive">{{ errors.price }}</p>
       </div>
@@ -147,14 +147,14 @@ const onSubmit = handleSubmit((values) => {
         <Label for="compare_price">Compare Price</Label>
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground z-10">$</span>
-          <Input id="compare_price" type="number" step="0.01" :model-value="compare_price != null ? String(compare_price) : ''" @update:model-value="(v: string) => setFieldValue('compare_price', v ? Number(v) : undefined)" class="pl-7" :disabled="isSubmitting" />
+          <Input id="compare_price" type="number" step="0.01" :model-value="compare_price != null ? String(compare_price) : ''" class="pl-7" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('compare_price', v ? Number(v) : undefined)" />
         </div>
       </div>
       <div class="space-y-2">
         <Label for="cost_price">Cost Price</Label>
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground z-10">$</span>
-          <Input id="cost_price" type="number" step="0.01" :model-value="cost_price != null ? String(cost_price) : ''" @update:model-value="(v: string) => setFieldValue('cost_price', v ? Number(v) : undefined)" class="pl-7" :disabled="isSubmitting" />
+          <Input id="cost_price" type="number" step="0.01" :model-value="cost_price != null ? String(cost_price) : ''" class="pl-7" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('cost_price', v ? Number(v) : undefined)" />
         </div>
       </div>
     </div>
@@ -162,26 +162,26 @@ const onSubmit = handleSubmit((values) => {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="space-y-2">
         <Label for="stock">Stock</Label>
-        <Input id="stock" type="number" :model-value="String(stock ?? 0)" @update:model-value="(v: string) => setFieldValue('stock', Number(v))" :disabled="isSubmitting" />
+        <Input id="stock" type="number" :model-value="String(stock ?? 0)" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('stock', Number(v))" />
       </div>
       <div class="space-y-2">
         <Label for="stock_min">Min Stock</Label>
-        <Input id="stock_min" type="number" :model-value="stock_min != null ? String(stock_min) : ''" @update:model-value="(v: string) => setFieldValue('stock_min', v ? Number(v) : undefined)" :disabled="isSubmitting" />
+        <Input id="stock_min" type="number" :model-value="stock_min != null ? String(stock_min) : ''" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('stock_min', v ? Number(v) : undefined)" />
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="space-y-2">
         <Label for="weight">Weight</Label>
-        <Input id="weight" type="number" step="0.01" :model-value="weight != null ? String(weight) : ''" @update:model-value="(v: string) => setFieldValue('weight', v ? Number(v) : undefined)" :disabled="isSubmitting" />
+        <Input id="weight" type="number" step="0.01" :model-value="weight != null ? String(weight) : ''" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('weight', v ? Number(v) : undefined)" />
       </div>
       <div class="space-y-2">
         <Label for="width">Width</Label>
-        <Input id="width" type="number" step="0.01" :model-value="width != null ? String(width) : ''" @update:model-value="(v: string) => setFieldValue('width', v ? Number(v) : undefined)" :disabled="isSubmitting" />
+        <Input id="width" type="number" step="0.01" :model-value="width != null ? String(width) : ''" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('width', v ? Number(v) : undefined)" />
       </div>
       <div class="space-y-2">
         <Label for="height">Height</Label>
-        <Input id="height" type="number" step="0.01" :model-value="height != null ? String(height) : ''" @update:model-value="(v: string) => setFieldValue('height', v ? Number(v) : undefined)" :disabled="isSubmitting" />
+        <Input id="height" type="number" step="0.01" :model-value="height != null ? String(height) : ''" :disabled="isSubmitting" @update:model-value="(v: string) => setFieldValue('height', v ? Number(v) : undefined)" />
       </div>
     </div>
 
@@ -194,25 +194,25 @@ const onSubmit = handleSubmit((values) => {
         <Label>Category</Label>
         <Select
           :model-value="category_id ? String(category_id) : ''"
-          @update:model-value="(v: string) => setFieldValue('category_id', v ? Number(v) : undefined)"
           :options="categoryOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('category_id', v ? Number(v) : undefined)"
         />
       </div>
     </div>
 
     <div class="space-y-2">
       <Label>Cover Image</Label>
-      <ImageUpload :value="cover_image" @change="(v: string) => setFieldValue('cover_image', v)" :disabled="isSubmitting" />
+      <ImageUpload :value="cover_image" :disabled="isSubmitting" @change="(v: string) => setFieldValue('cover_image', v)" />
     </div>
 
     <div class="flex items-center gap-6">
       <div class="flex items-center gap-2">
-        <Switch :model-value="is_active" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" :disabled="isSubmitting" />
+        <Switch :model-value="is_active" :disabled="isSubmitting" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" />
         <Label>Active</Label>
       </div>
       <div class="flex items-center gap-2">
-        <Switch :model-value="is_featured" @update:model-value="(v: boolean) => setFieldValue('is_featured', v)" :disabled="isSubmitting" />
+        <Switch :model-value="is_featured" :disabled="isSubmitting" @update:model-value="(v: boolean) => setFieldValue('is_featured', v)" />
         <Label>Featured</Label>
       </div>
     </div>

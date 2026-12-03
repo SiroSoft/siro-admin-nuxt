@@ -54,8 +54,8 @@ const emit = defineEmits<{
           </AlertDialogCancel>
           <AlertDialogAction
             :disabled="props.isPending"
-            @click="emit('confirm')"
             class="inline-flex h-9 items-center justify-center rounded-md bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground shadow hover:bg-destructive/90"
+            @click="emit('confirm')"
           >
             {{ props.isPending ? 'Deleting...' : 'Delete' }}
           </AlertDialogAction>

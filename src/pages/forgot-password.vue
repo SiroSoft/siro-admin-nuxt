@@ -55,14 +55,14 @@ const onSubmit = handleSubmit(async (values) => {
       </div>
     </template>
 
-    <form v-if="!submitted" @submit="onSubmit" class="space-y-4">
+    <form v-if="!submitted" class="space-y-4" @submit="onSubmit">
       <div class="space-y-2">
         <Label for="email">{{ t('auth.email') }}</Label>
-        <Input id="email" type="email" v-model="email" v-bind="emailAttrs" :placeholder="t('placeholders.emailExample')" autocomplete="email" />
+        <Input id="email" v-model="email" type="email" v-bind="emailAttrs" :placeholder="t('placeholders.emailExample')" autocomplete="email" />
         <p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p>
       </div>
 
-      <ClientOnly><VueTurnstile v-if="turnstileSiteKey" :site-key="turnstileSiteKey" v-model="turnstileToken" /></ClientOnly> <Button type="submit" class="w-full" :disabled="isSubmitting">
+      <ClientOnly><VueTurnstile v-if="turnstileSiteKey" v-model="turnstileToken" :site-key="turnstileSiteKey" /></ClientOnly> <Button type="submit" class="w-full" :disabled="isSubmitting">
         <Loader2 v-if="isSubmitting" class="mr-2 h-4 w-4 animate-spin" />
         <Mail v-else class="mr-2 h-4 w-4" />
         {{ t('forgotPassword.sendResetLink') }}
@@ -79,7 +79,7 @@ const onSubmit = handleSubmit(async (values) => {
     </div>
 
     <div class="mt-4 text-center">
-      <button type="button" @click="router.push('/login')" class="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1" :aria-label="t('a11y.backToLogin')">
+      <button type="button" class="text-sm text-muted-foreground hover:text-foreground inline-flex items-center gap-1" :aria-label="t('a11y.backToLogin')" @click="router.push('/login')">
         <ArrowLeft class="h-3 w-3" />
         {{ t('forgotPassword.backToLogin') }}
       </button>

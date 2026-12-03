@@ -46,7 +46,7 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4">
+  <form class="space-y-4" @submit="onSubmit">
     <div class="space-y-2">
       <Label for="name">Name *</Label>
       <Input id="name" v-model="name" v-bind="nameAttrs" :placeholder="t('placeholders.tagName')" :disabled="isSubmitting" />
@@ -60,10 +60,10 @@ const onSubmit = handleSubmit((values) => {
           id="color"
           type="color"
           :value="color || '#6366f1'"
-          @input="setFieldValue('color', ($event.target as HTMLInputElement).value)"
           class="h-9 w-12 rounded-md border border-input bg-transparent px-1 disabled:opacity-50"
           :disabled="isSubmitting"
-        />
+          @input="setFieldValue('color', ($event.target as HTMLInputElement).value)"
+        >
         <Input v-model="color" placeholder="#6366f1" class="flex-1" :disabled="isSubmitting" />
       </div>
     </div>
@@ -74,7 +74,7 @@ const onSubmit = handleSubmit((values) => {
     </div>
 
     <div class="flex items-center gap-2">
-      <Switch :model-value="is_active" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" :disabled="isSubmitting" />
+      <Switch :model-value="is_active" :disabled="isSubmitting" @update:model-value="(v: boolean) => setFieldValue('is_active', v)" />
       <Label>Active</Label>
     </div>
 

@@ -72,7 +72,7 @@ const onSubmit = handleSubmit(async (values) => {
       </div>
     </template>
 
-    <form @submit="onSubmit" class="space-y-4">
+    <form class="space-y-4" @submit="onSubmit">
       <div class="space-y-2">
         <Label for="name">{{ t('register.name') }} <span class="text-destructive">*</span></Label>
         <Input id="name" v-model="name" v-bind="nameAttrs" :placeholder="t('register.namePlaceholder')" autocomplete="name" autofocus />
@@ -80,20 +80,20 @@ const onSubmit = handleSubmit(async (values) => {
       </div>
       <div class="space-y-2">
         <Label for="email">{{ t('auth.email') }} <span class="text-destructive">*</span></Label>
-        <Input id="email" type="email" v-model="email" v-bind="emailAttrs" :placeholder="t('placeholders.email')" autocomplete="email" />
+        <Input id="email" v-model="email" type="email" v-bind="emailAttrs" :placeholder="t('placeholders.email')" autocomplete="email" />
         <p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p>
       </div>
       <div class="space-y-2">
         <Label for="password">{{ t('auth.password') }} <span class="text-destructive">*</span></Label>
-        <Input id="password" type="password" v-model="password" v-bind="passwordAttrs" autocomplete="new-password" />
+        <Input id="password" v-model="password" type="password" v-bind="passwordAttrs" autocomplete="new-password" />
         <p v-if="errors.password" class="text-sm text-destructive">{{ errors.password }}</p>
       </div>
       <div class="space-y-2">
         <Label for="password_confirmation">{{ t('validation.passwordMismatch') }} <span class="text-destructive">*</span></Label>
-        <Input id="password_confirmation" type="password" v-model="password_confirmation" autocomplete="new-password" />
+        <Input id="password_confirmation" v-model="password_confirmation" type="password" autocomplete="new-password" />
         <p v-if="errors.password_confirmation" class="text-sm text-destructive">{{ errors.password_confirmation }}</p>
       </div>
-      <ClientOnly><VueTurnstile v-if="turnstileSiteKey" :site-key="turnstileSiteKey" v-model="turnstileToken" /></ClientOnly> <p v-if="serverError" class="text-sm text-destructive">{{ serverError }}</p>
+      <ClientOnly><VueTurnstile v-if="turnstileSiteKey" v-model="turnstileToken" :site-key="turnstileSiteKey" /></ClientOnly> <p v-if="serverError" class="text-sm text-destructive">{{ serverError }}</p>
       <Button type="submit" class="w-full" :disabled="isSubmitting">
         <Loader2 v-if="isSubmitting" class="mr-2 h-4 w-4 animate-spin" />
         {{ t('register.submit') }}

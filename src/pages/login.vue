@@ -89,18 +89,18 @@ const serverError = computed(() => {
       <Loader2 class="h-6 w-6 animate-spin text-muted-foreground" />
     </div>
 
-    <form v-else @submit="onSubmit" class="space-y-4">
+    <form v-else class="space-y-4" @submit="onSubmit">
       <div class="space-y-2">
         <Label for="email">{{ t('auth.email') }} <span class="text-destructive">*</span></Label>
-        <Input id="email" type="email" v-model="email" v-bind="emailAttrs" :placeholder="t('placeholders.email')" autocomplete="email" autofocus />
+        <Input id="email" v-model="email" type="email" v-bind="emailAttrs" :placeholder="t('placeholders.email')" autocomplete="email" autofocus />
         <p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p>
       </div>
 
       <div class="space-y-2">
         <Label for="password">{{ t('auth.password') }} <span class="text-destructive">*</span></Label>
         <div class="relative">
-          <Input id="password" :type="showPassword ? 'text' : 'password'" v-model="password" v-bind="passwordAttrs" placeholder="••••••••" autocomplete="current-password" />
-          <button type="button" @click="showPassword = !showPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')">
+          <Input id="password" v-model="password" :type="showPassword ? 'text' : 'password'" v-bind="passwordAttrs" placeholder="••••••••" autocomplete="current-password" />
+          <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" :aria-label="showPassword ? t('auth.hidePassword') : t('auth.showPassword')" @click="showPassword = !showPassword">
             <EyeOff v-if="showPassword" class="h-4 w-4" />
             <Eye v-else class="h-4 w-4" />
           </button>
@@ -112,14 +112,14 @@ const serverError = computed(() => {
 
       <div class="flex items-center justify-between">
         <label class="flex items-center gap-2 text-sm">
-          <input type="checkbox" v-model="rememberMe" class="h-4 w-4 rounded border-primary text-primary focus:ring-ring" />
+          <input v-model="rememberMe" type="checkbox" class="h-4 w-4 rounded border-primary text-primary focus:ring-ring" >
           {{ t('auth.rememberMe') }}
         </label>
         <NuxtLink to="/forgot-password" class="text-sm text-primary hover:underline">{{ t('auth.forgotPassword') }}</NuxtLink>
       </div>
 
       <ClientOnly>
-        <VueTurnstile v-if="turnstileSiteKey" :site-key="turnstileSiteKey" v-model="turnstileToken" />
+        <VueTurnstile v-if="turnstileSiteKey" v-model="turnstileToken" :site-key="turnstileSiteKey" />
       </ClientOnly>
       <Button type="button" variant="outline" class="w-full" :disabled="isLoginPending" @click="onDemoLogin">{{ t('auth.tryDemo') }}</Button> <Button type="submit" class="w-full" :disabled="isLoginPending">
         <Loader2 v-if="isLoginPending" class="mr-2 h-4 w-4 animate-spin" />

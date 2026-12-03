@@ -49,9 +49,9 @@ function getSortIcon(key: string) {
           >
             <button
               v-if="col.sortable"
-              @click="emit('sort', col.key)"
               class="inline-flex items-center gap-1 hover:text-foreground"
               :aria-label="t('a11y.sortBy', { column: col.label })"
+              @click="emit('sort', col.key)"
             >
               {{ col.label }}
               <svg

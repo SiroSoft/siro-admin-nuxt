@@ -79,10 +79,10 @@ const columns = [
       </template>
       <template #cell-actions="{ item }: { item: Product }">
         <div class="flex justify-end gap-1">
-          <Button variant="ghost" size="icon" @click="emit('edit', item)" :aria-label="t('a11y.edit', { name: item.name ?? t('a11y.item') })">
+          <Button variant="ghost" size="icon" :aria-label="t('a11y.edit', { name: item.name ?? t('a11y.item') })" @click="emit('edit', item)">
             <Edit class="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" @click="deleteId = item.id ?? null" :aria-label="t('a11y.delete', { name: item.name ?? t('a11y.item') })">
+          <Button variant="ghost" size="icon" :aria-label="t('a11y.delete', { name: item.name ?? t('a11y.item') })" @click="deleteId = item.id ?? null">
             <Trash2 class="h-4 w-4 text-destructive" />
           </Button>
         </div>
@@ -100,8 +100,8 @@ const columns = [
 
   <DeleteDialog
     :open="deleteId !== null"
+    :is-pending="deleteMutation.isPending.value"
     @update:open="deleteId = null"
     @confirm="deleteId !== null && deleteMutation.mutate(deleteId, { onSettled: () => deleteId = null })"
-    :is-pending="deleteMutation.isPending.value"
   />
 </template>

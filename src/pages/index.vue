@@ -80,7 +80,7 @@ const chartData = computed(() => {
   <div class="space-y-6">
     <template v-if="isError">
       <PageHeader :title="t('dashboard.title')" description="Overview of your application">
-        <Button variant="outline" size="sm" @click="refetch()" :disabled="isRefetching">
+        <Button variant="outline" size="sm" :disabled="isRefetching" @click="refetch()">
           <RefreshCw class="mr-2 h-4 w-4" :class="{ 'animate-spin': isRefetching }" />
           {{ t('common.refresh') }}
         </Button>
@@ -93,7 +93,7 @@ const chartData = computed(() => {
             <h1 class="text-2xl font-bold tracking-tight">{{ greeting }}, {{ user?.name || "there" }} 👋</h1>
             <p class="text-muted-foreground mt-1">{{ t('dashboard.appOverview') }}</p>
           </div>
-          <Button variant="outline" size="sm" @click="refetch()" :disabled="isRefetching">
+          <Button variant="outline" size="sm" :disabled="isRefetching" @click="refetch()">
             <RefreshCw class="mr-2 h-4 w-4" :class="{ 'animate-spin': isRefetching }" />
             {{ t('common.refresh') }}
           </Button>
@@ -151,7 +151,7 @@ const chartData = computed(() => {
           <template #header>
             <div class="flex items-center justify-between">
               <span class="text-sm font-medium">{{ t('dashboard.recentActivity') }}</span>
-              <Button variant="ghost" size="icon" @click="refetch()" :disabled="isRefetching">
+              <Button variant="ghost" size="icon" :disabled="isRefetching" @click="refetch()">
                 <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': isRefetching }" />
               </Button>
             </div>

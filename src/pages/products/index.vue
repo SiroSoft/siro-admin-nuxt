@@ -71,16 +71,16 @@ function handlePageChange(newPage: number) {
         <button
           v-for="opt in [{ label: t('common.all'), value: undefined }, { label: t('common.active'), value: true }, { label: t('common.inactive'), value: false }]"
           :key="String(opt.value)"
-          @click="statusFilter = opt.value"
           class="px-3 py-1.5 text-sm rounded-md transition-colors"
           :class="statusFilter === opt.value ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent'"
+          @click="statusFilter = opt.value"
         >
           {{ opt.label }}
         </button>
       </div>
-      <input v-model="categoryFilter" :placeholder="t('products.category') + ' ID'" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
-      <input v-model="minPrice" type="number" step="0.01" :placeholder="t('common.min') + ' ' + t('products.price').toLowerCase()" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
-      <input v-model="maxPrice" type="number" step="0.01" :placeholder="t('common.max') + ' ' + t('products.price').toLowerCase()" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" />
+      <input v-model="categoryFilter" :placeholder="t('products.category') + ' ID'" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" >
+      <input v-model="minPrice" type="number" step="0.01" :placeholder="t('common.min') + ' ' + t('products.price').toLowerCase()" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" >
+      <input v-model="maxPrice" type="number" step="0.01" :placeholder="t('common.max') + ' ' + t('products.price').toLowerCase()" class="flex h-9 w-24 rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring" >
     </div>
 
     <ProductTable

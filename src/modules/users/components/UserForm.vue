@@ -83,10 +83,10 @@ const onSubmit = handleSubmit((values) => {
 </script>
 
 <template>
-  <form @submit="onSubmit" class="space-y-4 max-h-[70vh] overflow-y-auto pr-2">
+  <form class="space-y-4 max-h-[70vh] overflow-y-auto pr-2" @submit="onSubmit">
     <div class="space-y-2">
       <Label>Avatar</Label>
-      <ImageUpload :value="avatar ?? ''" @change="(v: string) => setFieldValue('avatar', v)" :disabled="isSubmitting" />
+      <ImageUpload :value="avatar ?? ''" :disabled="isSubmitting" @change="(v: string) => setFieldValue('avatar', v)" />
     </div>
 
     <div class="space-y-2">
@@ -97,24 +97,24 @@ const onSubmit = handleSubmit((values) => {
 
     <div class="space-y-2">
       <Label for="email">Email <span class="text-destructive">*</span></Label>
-      <Input id="email" type="email" v-model="email" v-bind="emailAttrs" :placeholder="t('placeholders.userEmail')" :disabled="isSubmitting" />
+      <Input id="email" v-model="email" type="email" v-bind="emailAttrs" :placeholder="t('placeholders.userEmail')" :disabled="isSubmitting" />
       <p v-if="errors.email" class="text-sm text-destructive">{{ errors.email }}</p>
     </div>
 
     <div class="space-y-2">
       <Label for="phone">Phone</Label>
-      <Input id="phone" type="tel" v-model="phone" :placeholder="t('placeholders.phone')" :disabled="isSubmitting" />
+      <Input id="phone" v-model="phone" type="tel" :placeholder="t('placeholders.phone')" :disabled="isSubmitting" />
     </div>
 
     <template v-if="!isEdit">
       <div class="space-y-2">
         <Label for="password">Password <span class="text-destructive">*</span></Label>
-        <Input id="password" type="password" v-model="password" v-bind="passwordAttrs" placeholder="••••••••" :disabled="isSubmitting" />
+        <Input id="password" v-model="password" type="password" v-bind="passwordAttrs" placeholder="••••••••" :disabled="isSubmitting" />
         <p v-if="errors.password" class="text-sm text-destructive">{{ errors.password }}</p>
       </div>
       <div class="space-y-2">
         <Label for="password_confirmation">Confirm Password <span class="text-destructive">*</span></Label>
-        <Input id="password_confirmation" type="password" v-model="passwordConfirmation" v-bind="passwordConfirmationAttrs" placeholder="••••••••" :disabled="isSubmitting" />
+        <Input id="password_confirmation" v-model="passwordConfirmation" type="password" v-bind="passwordConfirmationAttrs" placeholder="••••••••" :disabled="isSubmitting" />
         <p v-if="errors.password_confirmation" class="text-sm text-destructive">{{ errors.password_confirmation }}</p>
       </div>
     </template>
@@ -124,9 +124,9 @@ const onSubmit = handleSubmit((values) => {
         <Label>Role</Label>
         <Select
           :model-value="role"
-          @update:model-value="(v: string) => setFieldValue('role', v)"
           :options="roleOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('role', v)"
         />
         <p v-if="errors.role" class="text-sm text-destructive">{{ errors.role }}</p>
       </div>
@@ -135,9 +135,9 @@ const onSubmit = handleSubmit((values) => {
         <Label>Status</Label>
         <Select
           :model-value="status"
-          @update:model-value="(v: string) => setFieldValue('status', v)"
           :options="statusOptions"
           :disabled="isSubmitting"
+          @update:model-value="(v: string) => setFieldValue('status', v)"
         />
         <p v-if="errors.status" class="text-sm text-destructive">{{ errors.status }}</p>
       </div>

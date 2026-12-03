@@ -66,9 +66,9 @@ function handlePageChange(newPage: number) {
         <button
           v-for="status in ['', 'pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled']"
           :key="status"
-          @click="statusFilter = status"
           class="px-3 py-1.5 text-sm rounded-md transition-colors"
           :class="statusFilter === status ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:bg-accent'"
+          @click="statusFilter = status"
         >
           {{ status ? t(`orders.status_${status}`) : t('common.all') }}
         </button>

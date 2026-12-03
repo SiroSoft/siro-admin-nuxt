@@ -53,7 +53,8 @@ watch(() => props.disabled, (newVal) => {
 </script>
 
 <template>
-  <div :class="cn(
+  <div
+:class="cn(
     'rounded-md border overflow-hidden focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2',
     props.error ? 'border-destructive' : 'border-input',
   )">
@@ -64,7 +65,6 @@ watch(() => props.disabled, (newVal) => {
     >
       <button
         type="button"
-        @click="editor?.chain().focus().toggleBold().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.bold')"
         :class="cn(
@@ -72,12 +72,12 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('bold') ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleBold().run()"
       >
         <Bold class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        @click="editor?.chain().focus().toggleItalic().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.italic')"
         :class="cn(
@@ -85,13 +85,13 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('italic') ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleItalic().run()"
       >
         <Italic class="h-3.5 w-3.5" />
       </button>
       <span class="mx-1 h-4 w-px bg-border" />
       <button
         type="button"
-        @click="editor?.chain().focus().toggleHeading({ level: 1 }).run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.heading1')"
         :class="cn(
@@ -99,12 +99,12 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('heading', { level: 1 }) ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleHeading({ level: 1 }).run()"
       >
         <Heading1 class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        @click="editor?.chain().focus().toggleHeading({ level: 2 }).run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.heading2')"
         :class="cn(
@@ -112,13 +112,13 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('heading', { level: 2 }) ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleHeading({ level: 2 }).run()"
       >
         <Heading2 class="h-3.5 w-3.5" />
       </button>
       <span class="mx-1 h-4 w-px bg-border" />
       <button
         type="button"
-        @click="editor?.chain().focus().toggleBulletList().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.bulletList')"
         :class="cn(
@@ -126,12 +126,12 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('bulletList') ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleBulletList().run()"
       >
         <List class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        @click="editor?.chain().focus().toggleOrderedList().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.orderedList')"
         :class="cn(
@@ -139,12 +139,12 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('orderedList') ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleOrderedList().run()"
       >
         <ListOrdered class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        @click="editor?.chain().focus().toggleBlockquote().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.quote')"
         :class="cn(
@@ -152,13 +152,13 @@ watch(() => props.disabled, (newVal) => {
           editor?.isActive('blockquote') ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().toggleBlockquote().run()"
       >
         <Quote class="h-3.5 w-3.5" />
       </button>
       <span class="mx-1 h-4 w-px bg-border" />
       <button
         type="button"
-        @click="editor?.chain().focus().undo().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.undo')"
         :class="cn(
@@ -166,12 +166,12 @@ watch(() => props.disabled, (newVal) => {
           'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().undo().run()"
       >
         <Undo class="h-3.5 w-3.5" />
       </button>
       <button
         type="button"
-        @click="editor?.chain().focus().redo().run()"
         :disabled="props.disabled"
         :aria-label="t('a11y.redo')"
         :class="cn(
@@ -179,6 +179,7 @@ watch(() => props.disabled, (newVal) => {
           'text-muted-foreground hover:bg-muted',
           props.disabled && 'opacity-50 cursor-not-allowed',
         )"
+        @click="editor?.chain().focus().redo().run()"
       >
         <Redo class="h-3.5 w-3.5" />
       </button>

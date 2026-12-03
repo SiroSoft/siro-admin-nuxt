@@ -89,7 +89,7 @@ const handleResend = async () => {
         <span class="text-sm text-amber-700 dark:text-amber-400">{{ t('profile.emailNotVerified') }}</span>
       </div>
 
-      <form @submit="onSubmit" class="space-y-4">
+      <form class="space-y-4" @submit="onSubmit">
         <div class="space-y-2">
           <Label for="token">{{ t('verifyEmail.token') }}</Label>
           <Input id="token" v-model="token" :placeholder="t('placeholders.verificationToken')" />

@@ -37,8 +37,8 @@ const pages = computed(() => {
         size="icon"
         class="h-8 w-8"
         :disabled="props.currentPage <= 1"
-        @click="emit('pageChange', props.currentPage - 1)"
         :aria-label="t('a11y.prevPage')"
+        @click="emit('pageChange', props.currentPage - 1)"
       >
         <ChevronLeft class="h-4 w-4" />
       </Button>
@@ -48,9 +48,9 @@ const pages = computed(() => {
         :variant="page === props.currentPage ? 'default' : 'outline'"
         size="icon"
         class="h-8 w-8"
-        @click="emit('pageChange', page)"
         :aria-label="t('a11y.pageNumber', { page })"
         :aria-current="page === props.currentPage ? 'page' : undefined"
+        @click="emit('pageChange', page)"
       >
         {{ page }}
       </Button>
@@ -59,8 +59,8 @@ const pages = computed(() => {
         size="icon"
         class="h-8 w-8"
         :disabled="props.currentPage >= props.lastPage"
-        @click="emit('pageChange', props.currentPage + 1)"
         :aria-label="t('a11y.nextPage')"
+        @click="emit('pageChange', props.currentPage + 1)"
       >
         <ChevronRight class="h-4 w-4" />
       </Button>

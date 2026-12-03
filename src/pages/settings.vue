@@ -199,7 +199,7 @@ const themeOptions = [
           <template #header>
             <span class="text-sm font-medium">{{ t('common.application') }}</span>
           </template>
-          <form @submit="onSubmit" class="space-y-4">
+          <form class="space-y-4" @submit="onSubmit">
             <div class="space-y-2">
               <Label for="app_name">{{ t('settings.appName') }}</Label>
               <Input id="app_name" v-model="app_name" v-bind="appNameAttrs" :placeholder="t('placeholders.appName')" :disabled="updateMutation.isPending.value" />
@@ -214,18 +214,18 @@ const themeOptions = [
                 <Label>{{ t('settings.language') }}</Label>
                 <Select
                   :model-value="language"
-                  @update:model-value="(v: string) => setFieldValue('language', v)"
                   :options="LANGUAGES"
                   :disabled="updateMutation.isPending.value"
+                  @update:model-value="(v: string) => setFieldValue('language', v)"
                 />
               </div>
               <div class="space-y-2">
                 <Label>{{ t('settings.timezone') }}</Label>
                 <Select
                   :model-value="timezone"
-                  @update:model-value="(v: string) => setFieldValue('timezone', v)"
                   :options="timezoneOptions"
                   :disabled="updateMutation.isPending.value"
+                  @update:model-value="(v: string) => setFieldValue('timezone', v)"
                 />
               </div>
             </div>
@@ -234,24 +234,24 @@ const themeOptions = [
                 <Label>{{ t('settings.currency') }}</Label>
                 <Select
                   :model-value="currency"
-                  @update:model-value="(v: string) => setFieldValue('currency', v)"
                   :options="CURRENCIES"
                   :disabled="updateMutation.isPending.value"
+                  @update:model-value="(v: string) => setFieldValue('currency', v)"
                 />
               </div>
               <div class="space-y-2">
                 <Label for="pagination_per_page">{{ t('settings.itemsPerPage') }}</Label>
-                <Input id="pagination_per_page" type="number" :model-value="String(pagination_per_page ?? 15)" @update:model-value="(v: string) => setFieldValue('pagination_per_page', Number(v))" :disabled="updateMutation.isPending.value" />
+                <Input id="pagination_per_page" type="number" :model-value="String(pagination_per_page ?? 15)" :disabled="updateMutation.isPending.value" @update:model-value="(v: string) => setFieldValue('pagination_per_page', Number(v))" />
                 <p v-if="errors.pagination_per_page" class="text-sm text-destructive">{{ errors.pagination_per_page }}</p>
               </div>
             </div>
             <div class="flex items-center gap-6">
               <div class="flex items-center gap-2">
-                <Switch :model-value="maintenance_mode" @update:model-value="handleMaintenanceChange" :disabled="updateMutation.isPending.value" />
+                <Switch :model-value="maintenance_mode" :disabled="updateMutation.isPending.value" @update:model-value="handleMaintenanceChange" />
                 <Label>{{ t('settings.maintenanceMode') }}</Label>
               </div>
               <div class="flex items-center gap-2">
-                <Switch :model-value="email_notifications" @update:model-value="(v: boolean) => setFieldValue('email_notifications', v)" :disabled="updateMutation.isPending.value" />
+                <Switch :model-value="email_notifications" :disabled="updateMutation.isPending.value" @update:model-value="(v: boolean) => setFieldValue('email_notifications', v)" />
                 <Label>{{ t('settings.emailNotifications') }}</Label>
               </div>
             </div>
@@ -330,11 +330,11 @@ const themeOptions = [
 
     <AlertDialog
       :open="showMaintenanceAlert"
-      @update:open="(v: boolean) => { if (!v) cancelMaintenanceToggle(); showMaintenanceAlert = v }"
-      @confirm="confirmMaintenanceToggle"
       :title="t('settings.confirmMaintenanceTitle')"
       :description="t('settings.confirmMaintenanceDesc')"
-      :confirmText="t('settings.enable')"
+      :confirm-text="t('settings.enable')"
+      @update:open="(v: boolean) => { if (!v) cancelMaintenanceToggle(); showMaintenanceAlert = v }"
+      @confirm="confirmMaintenanceToggle"
     />
   </div>
 </template>

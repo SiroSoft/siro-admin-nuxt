@@ -141,7 +141,7 @@ const handleResendVerification = async () => {
                 <AlertTriangle class="h-3 w-3" />
                 {{ t('profile.emailNotVerified') }}
               </span>
-              <Button size="sm" variant="ghost" :disabled="isResending" @click="handleResendVerification" class="text-xs h-7 px-2">
+              <Button size="sm" variant="ghost" :disabled="isResending" class="text-xs h-7 px-2" @click="handleResendVerification">
                 <Loader2 v-if="isResending" class="h-3 w-3 animate-spin mr-1" />
                 <Mail v-else class="h-3 w-3 mr-1" />
                 {{ t('profile.resendVerification') }}
@@ -162,13 +162,13 @@ const handleResendVerification = async () => {
               <span class="text-sm font-medium">{{ t('profile.profileDetails') }}</span>
             </div>
           </template>
-          <form @submit="onProfileSubmit" class="space-y-4">
+          <form class="space-y-4" @submit="onProfileSubmit">
             <div class="space-y-2">
               <Label>{{ t('profile.avatar') }}</Label>
               <ImageUpload
                 :value="pAvatar"
-                @change="(url: string) => setProfileFieldValue('avatar', url)"
                 :disabled="profileMutation.isPending.value"
+                @change="(url: string) => setProfileFieldValue('avatar', url)"
               />
             </div>
             <div class="space-y-2">
@@ -178,7 +178,7 @@ const handleResendVerification = async () => {
             </div>
             <div class="space-y-2">
               <Label for="pEmail">{{ t('common.email') }}</Label>
-              <Input id="pEmail" type="email" v-model="pEmail" v-bind="pEmailAttrs" :placeholder="t('placeholders.profileEmail')" :disabled="profileMutation.isPending.value" />
+              <Input id="pEmail" v-model="pEmail" type="email" v-bind="pEmailAttrs" :placeholder="t('placeholders.profileEmail')" :disabled="profileMutation.isPending.value" />
               <p v-if="profileErrors.email" class="text-sm text-destructive">{{ profileErrors.email }}</p>
             </div>
             <div class="flex gap-2">
@@ -205,21 +205,21 @@ const handleResendVerification = async () => {
               <span class="text-sm font-medium">{{ t('profile.changePassword') }}</span>
             </div>
           </template>
-          <form @submit="onPasswordSubmit" class="space-y-4">
+          <form class="space-y-4" @submit="onPasswordSubmit">
             <div class="space-y-2">
               <Label for="currentPassword">{{ t('profile.currentPassword') }}</Label>
-              <Input id="currentPassword" type="password" v-model="currentPassword" v-bind="cpAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
+              <Input id="currentPassword" v-model="currentPassword" type="password" v-bind="cpAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
               <p v-if="passwordErrors.current_password" class="text-sm text-destructive">{{ passwordErrors.current_password }}</p>
             </div>
             <Separator />
             <div class="space-y-2">
               <Label for="newPassword">{{ t('profile.newPassword') }}</Label>
-              <Input id="newPassword" type="password" v-model="newPassword" v-bind="npAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
+              <Input id="newPassword" v-model="newPassword" type="password" v-bind="npAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
               <p v-if="passwordErrors.new_password" class="text-sm text-destructive">{{ passwordErrors.new_password }}</p>
             </div>
             <div class="space-y-2">
               <Label for="newPasswordConfirmation">{{ t('profile.confirmNewPassword') }}</Label>
-              <Input id="newPasswordConfirmation" type="password" v-model="newPasswordConfirmation" v-bind="npcAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
+              <Input id="newPasswordConfirmation" v-model="newPasswordConfirmation" type="password" v-bind="npcAttrs" placeholder="••••••••" :disabled="passwordMutation.isPending.value" />
               <p v-if="passwordErrors.new_password_confirmation" class="text-sm text-destructive">{{ passwordErrors.new_password_confirmation }}</p>
             </div>
             <div class="flex justify-end">

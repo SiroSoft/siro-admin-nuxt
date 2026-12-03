@@ -47,15 +47,15 @@ function handleLogout() {
       </DropdownMenuLabel>
       <DropdownMenuSeparator class="-mx-1 my-1 h-px bg-muted" />
       <DropdownMenuItem
-        @click="router.push('/profile')"
         class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground"
+        @click="router.push('/profile')"
       >
         <User class="mr-2 h-4 w-4" />
         Profile
       </DropdownMenuItem>
       <DropdownMenuItem
-        @click="handleLogout"
         class="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground"
+        @click="handleLogout"
       >
         <LogOut class="mr-2 h-4 w-4" />
         Logout

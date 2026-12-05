@@ -1,6 +1,9 @@
 export default defineNuxtConfig({
   ssr: false,
   srcDir: "src/",
+  // public/ lives at repo root; without this Nuxt looks in src/public
+  // and favicon.svg/logo.svg/_headers never reach the build output.
+  dir: { public: "../public" },
 
   css: ["~/assets/css/main.css"],
 

@@ -1,5 +1,19 @@
 # Changelog — siro-admin-nuxt
 
+## [Unreleased]
+
+### Fixed
+- `/favicon.svg` 404 root cause: `srcDir: "src/"` made Nuxt look for
+  static assets in `src/public`, so repo-root `public/` (favicon.svg,
+  logo.svg, `_headers`) never reached the build output. `nuxt.config.ts`
+  now sets `dir.public` to `../public`.
+
+### Changed
+- Footer core version bumped 1.6.2 → 1.6.4 (siro-core v1.6.4 released
+  2026-12-05). Live audit 2026-12-05 found admin-nuxt.sirophp.com still
+  serving a stale 2026-09-18 build (footer core 1.0.6); redeploying
+  master (PR #3/#4 + this) brings the corrected footer and favicon.
+
 ## [1.0.2] - 2026-12-02
 
 ### Fixed

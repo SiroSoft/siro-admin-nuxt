@@ -3,7 +3,7 @@ import { useI18n } from "~/composables/useI18n"
 import { cn } from "~/utils"
 
 const APP_VERSION = "1.0.2"
-const CORE_VERSION = "1.6.2"
+const CORE_VERSION = "1.6.4"
 
 const { t } = useI18n()
 const config = useRuntimeConfig()

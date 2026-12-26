@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Fixed
+- Footer `CORE_VERSION` 1.6.4 → 1.6.7 (current sirosoft/core release,
+  2026-12-24 security patch); README mock footer v1.6.2 → v1.6.7.
+  README installer link pointed at the private siro-installer repo
+  (404 for the public); now links to https://sirophp.com/install.
 - `/favicon.svg` 404 root cause: `srcDir: "src/"` made Nuxt look for
   static assets in `src/public`, so repo-root `public/` (favicon.svg,
   logo.svg, `_headers`) never reached the build output. `nuxt.config.ts`

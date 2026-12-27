@@ -255,6 +255,10 @@ All endpoints follow the [Siro API Response Contract v1](docs/conventions/respon
 | **Siro Admin (Next)** | React version of this starter | [github.com/SiroSoft/siro-admin-next](https://github.com/SiroSoft/siro-admin-next) |
 | **Siro Installer** | One-liner installer scripts | [sirophp.com/install](https://sirophp.com/install) |
 
+## License
+
+MIT — see [LICENSE](LICENSE). Siro Admin Nuxt is open source under the MIT license, same as SiroPHP and Siro Admin Next.
+
 ---
 
 <p align="center">

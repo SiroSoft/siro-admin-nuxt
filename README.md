@@ -264,5 +264,7 @@ MIT — see [LICENSE](LICENSE). Siro Admin Nuxt is open source under the MIT lic
 <p align="center">
   Built with ❤️ by <a href="https://github.com/SiroSoft">SiroSoft</a>
   <br>
+  Contact: <a href="mailto:founder@sirophp.com">founder@sirophp.com</a>
+  <br>
   <sub>MIT License · 2026</sub>
 </p>

@@ -3,7 +3,7 @@
     "info": {
         "title": "Siro Admin API",
         "version": "1.0.2",
-        "description": "Enterprise admin panel API for SiroPHP — verified against siro-core 1.6.2 / SiroPHP skeleton 1.2.0"
+        "description": "Enterprise admin panel API for SiroPHP — verified against siro-core 1.6.7 / SiroPHP skeleton 1.2.4"
     },
     "servers": [
         {
